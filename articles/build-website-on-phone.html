@@ -1,0 +1,529 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>How to Build a Website on Your Phone | CodeWithKwas</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #fff;
+    color: #111827;
+    line-height: 1.8;
+}
+
+header {
+    background: #071321;
+    padding: 25px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    color: white;
+    font-size: 27px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.logo span {
+    color: #38bdf8;
+}
+
+.menu-btn {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 12px 17px;
+    font-size: 23px;
+    border-radius: 9px;
+    cursor: pointer;
+}
+
+nav {
+    display: none;
+    background: #071321;
+    padding: 15px 5%;
+}
+
+nav.show {
+    display: block;
+}
+
+nav a {
+    display: block;
+    color: white;
+    text-decoration: none;
+    padding: 10px 0;
+}
+
+nav a:hover {
+    color: #38bdf8;
+}
+
+main {
+    max-width: 850px;
+    margin: auto;
+    padding: 45px 25px;
+}
+
+.breadcrumb {
+    color: #64748b;
+    margin-bottom: 50px;
+    font-size: 15px;
+}
+
+.breadcrumb a {
+    color: #2563eb;
+    text-decoration: none;
+}
+
+.category {
+    color: #2563eb;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 22px;
+}
+
+h1 {
+    font-size: clamp(32px, 6vw, 48px);
+    line-height: 1.3;
+    margin-bottom: 20px;
+}
+
+.meta {
+    color: #64748b;
+    font-size: 16px;
+    margin-bottom: 40px;
+}
+
+.hero {
+    background: linear-gradient(120deg, #071b3b, #2563eb);
+    color: white;
+    min-height: 210px;
+    border-radius: 22px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    margin-bottom: 45px;
+    padding: 25px;
+}
+
+.hero h2 {
+    color: white;
+    font-size: clamp(35px, 7vw, 60px);
+}
+
+p {
+    font-size: 18px;
+    color: #475569;
+    margin-bottom: 24px;
+}
+
+h2 {
+    font-size: 29px;
+    margin: 55px 0 20px;
+    color: #111827;
+    line-height: 1.4;
+}
+
+ul, ol {
+    padding-left: 25px;
+    color: #475569;
+    margin: 15px 0 25px;
+}
+
+li {
+    margin-bottom: 10px;
+    font-size: 17px;
+}
+
+.step-card {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 25px;
+    margin: 25px 0;
+}
+
+.step-card h3 {
+    font-size: 22px;
+    margin-bottom: 12px;
+    color: #111827;
+}
+
+pre {
+    background: #071321;
+    color: #38bdf8;
+    padding: 20px;
+    border-radius: 10px;
+    overflow-x: auto;
+    margin: 18px 0;
+    font-size: 14px;
+}
+
+.tip {
+    background: #eff6ff;
+    border-left: 5px solid #2563eb;
+    padding: 20px;
+    margin: 35px 0;
+    border-radius: 8px;
+}
+
+.tip p {
+    margin: 8px 0 0;
+}
+
+main a,
+main a:visited {
+    color: #2563eb;
+}
+
+footer {
+    background: #071321;
+    color: white;
+    text-align: center;
+    padding: 30px 15px;
+    margin-top: 50px;
+}
+
+footer p {
+    color: #cbd5e1;
+    font-size: 14px;
+    margin: 5px;
+}
+
+footer a {
+    color: #38bdf8;
+    text-decoration: none;
+}
+
+@media (min-width: 700px) {
+    nav {
+        display: block;
+        padding: 0 5% 15px;
+    }
+
+    nav a {
+        display: inline-block;
+        margin-right: 25px;
+    }
+
+    .menu-btn {
+        display: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <a href="../index.html" class="logo">
+        CodeWith<span>Kwas</span>
+    </a>
+
+    <button class="menu-btn" onclick="toggleMenu()">☰</button>
+</header>
+
+<nav id="navigation">
+    <a href="../index.html">Home</a>
+    <a href="../index.html#articles">Articles</a>
+    <a href="../index.html#about">About</a>
+    <a href="../index.html#contact">Contact</a>
+</nav>
+
+<main>
+
+<div class="breadcrumb">
+    <a href="../index.html">Home</a>
+    / Web Development / Mobile Development
+</div>
+
+<div class="category">
+    WEB DEVELOPMENT
+</div>
+
+<h1>How to Build a Website on Your Phone: A Beginner's Guide</h1>
+
+<div class="meta">
+    By CodeWithKwas · Beginner Tutorial
+</div>
+
+<div class="hero">
+    <h2>BUILD WITH YOUR PHONE 📱</h2>
+</div>
+
+<p>
+Have you ever wanted to build a website but didn't have access
+to a computer? The good news is that you can start learning
+web development using your Android phone.
+</p>
+
+<p>
+With the right tools, you can write code, design webpages,
+test your projects and even publish websites directly from
+your phone.
+</p>
+
+<h2>1. What Do You Need?</h2>
+
+<p>
+Before building your first website, prepare a few basic things:
+</p>
+
+<div class="step-card">
+<h3>📱 An Android Phone</h3>
+<p>
+Your phone will serve as your development device. You need
+enough storage space for your code editor and project files.
+</p>
+</div>
+
+<div class="step-card">
+<h3>💻 A Code Editor</h3>
+<p>
+A code editor allows you to write and organize your website code.
+For this tutorial, we'll use Acode.
+</p>
+<p>
+<a href="https://acode.app/" target="_blank" rel="noopener">
+Explore Acode →
+</a>
+</p>
+</div>
+
+<div class="step-card">
+<h3>🌐 A Web Browser</h3>
+<p>
+A browser helps you preview your website and check how it
+appears to visitors.
+</p>
+</div>
+
+<h2>2. Install and Open Acode</h2>
+
+<p>
+Open Acode on your phone. This will be your workspace for
+creating website files.
+</p>
+
+<ol>
+<li>Launch Acode.</li>
+<li>Create a new project folder.</li>
+<li>Name the folder MyFirstWebsite.</li>
+<li>Open the project folder.</li>
+</ol>
+
+<h2>3. Create Your Website Files</h2>
+
+<p>
+A basic website can start with three important files:
+</p>
+
+<div class="step-card">
+<h3>📄 index.html</h3>
+<p>Contains the structure and content of your webpage.</p>
+</div>
+
+<div class="step-card">
+<h3>🎨 style.css</h3>
+<p>Controls colours, fonts, spacing and the appearance of your website.</p>
+</div>
+
+<div class="step-card">
+<h3>⚙️ script.js</h3>
+<p>Adds interactive features and behaviour using JavaScript.</p>
+</div>
+
+<p>Your project structure should look like this:</p>
+
+<pre>
+MyFirstWebsite/
+├── index.html
+├── style.css
+└── script.js
+</pre>
+
+<h2>4. Write Your First HTML Code</h2>
+
+<p>
+Open index.html and add this beginner-friendly HTML code:
+</p>
+
+<pre>
+&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport"
+    content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;My First Website&lt;/title&gt;
+    &lt;link rel="stylesheet" href="style.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+    &lt;h1&gt;Welcome to My Website!&lt;/h1&gt;
+    &lt;p&gt;I am learning web development.&lt;/p&gt;
+    &lt;button onclick="sayHello()"&gt;
+        Click Me
+    &lt;/button&gt;
+
+    &lt;script src="script.js"&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</pre>
+
+<h2>5. Style Your Website with CSS</h2>
+
+<p>
+Now open style.css and add some styling:
+</p>
+
+<pre>
+body {
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    text-align: center;
+    padding: 50px 20px;
+}
+
+h1 {
+    color: #2563eb;
+}
+
+p {
+    color: #475569;
+    font-size: 18px;
+}
+
+button {
+    background: #2563eb;
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+</pre>
+
+<h2>6. Add JavaScript</h2>
+
+<p>
+JavaScript makes your website interactive. Open script.js
+and add this simple function:
+</p>
+
+<pre>
+function sayHello() {
+    alert("Welcome to my website!");
+}
+</pre>
+
+<p>
+When a visitor clicks the button, the browser will display
+a welcome message.
+</p>
+
+<h2>7. Preview Your Website</h2>
+
+<p>
+Once you've saved all three files, use Acode's preview
+feature to open your webpage in a browser.
+</p>
+
+<ul>
+<li>Check that your heading appears.</li>
+<li>Confirm that your CSS styling works.</li>
+<li>Click the button to test JavaScript.</li>
+<li>Check that the page displays properly on your phone.</li>
+</ul>
+
+<div class="tip">
+<strong>💡 Developer Tip</strong>
+<p>
+Save your files regularly. If something doesn't work,
+check your file names and make sure your CSS and JavaScript
+links match the actual files.
+</p>
+</div>
+
+<h2>8. Publish Your Website Online</h2>
+
+<p>
+After building and testing your website, you can explore
+free static website hosting services to make it accessible
+online.
+</p>
+
+<div class="step-card">
+<h3>🌍 GitHub Pages</h3>
+<p>
+A hosting service that can publish websites stored in
+GitHub repositories.
+</p>
+<a href="https://pages.github.com/" target="_blank"
+rel="noopener">Explore GitHub Pages →</a>
+</div>
+
+<div class="step-card">
+<h3>🚀 Netlify</h3>
+<p>
+A platform that supports publishing static websites and
+provides a workflow for deploying projects.
+</p>
+<a href="https://www.netlify.com/" target="_blank"
+rel="noopener">Explore Netlify →</a>
+</div>
+
+<h2>Conclusion</h2>
+
+<p>
+You don't need an expensive computer to begin learning
+web development. Your Android phone can be a useful
+starting point for learning HTML, CSS and JavaScript.
+</p>
+
+<p>
+Start with small projects, practise regularly and
+gradually build more advanced websites.
+</p>
+
+<h2>Keep Learning with CodeWithKwas 🚀</h2>
+
+<p>
+Your web development journey starts with one project.
+Keep learning, experimenting and building.
+</p>
+
+<p>
+<a href="../index.html#articles">← Explore More Articles</a>
+</p>
+
+</main>
+
+<footer>
+<p>© 2026 CodeWithKwas. All rights reserved.</p>
+<p>Learn. Build. Innovate.</p>
+<p><a href="../index.html">Back to Home</a></p>
+</footer>
+
+<script>
+function toggleMenu() {
+    document.getElementById("navigation").classList.toggle("show");
+}
+</script>
+
+</body>
+</html>

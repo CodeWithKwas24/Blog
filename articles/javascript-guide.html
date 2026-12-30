@@ -1,0 +1,705 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="description" content="Learn JavaScript from scratch. Discover variables, data types, functions, conditions, events and DOM manipulation in this beginner-friendly tutorial.">
+
+  <meta name="author" content="CodeWithKwas">
+
+  <title>JavaScript for Beginners: Complete Guide | CodeWithKwas</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f8fafc;
+      color: #172033;
+      line-height: 1.7;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    header {
+      background: #07111f;
+      color: white;
+      padding: 18px 5%;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .navbar {
+      max-width: 1150px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .logo {
+      color: white;
+      font-size: 23px;
+      font-weight: bold;
+    }
+
+    .logo span {
+      color: #38bdf8;
+    }
+
+    nav {
+      display: flex;
+      gap: 22px;
+    }
+
+    nav a {
+      color: #dbeafe;
+      font-size: 15px;
+    }
+
+    nav a:hover {
+      color: #38bdf8;
+    }
+
+    .menu-btn {
+      display: none;
+      background: #2563eb;
+      color: white;
+      border: none;
+      padding: 9px 13px;
+      border-radius: 6px;
+      font-size: 20px;
+    }
+
+    .article-page {
+      max-width: 850px;
+      margin: 45px auto;
+      padding: 0 20px;
+    }
+
+    .breadcrumb {
+      color: #64748b;
+      font-size: 14px;
+      margin-bottom: 30px;
+    }
+
+    .breadcrumb a {
+      color: #2563eb;
+    }
+
+    .category {
+      color: #2563eb;
+      font-size: 13px;
+      font-weight: bold;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-size: clamp(32px, 6vw, 48px);
+      line-height: 1.2;
+      color: #07111f;
+      margin: 15px 0;
+    }
+
+    .article-meta {
+      color: #64748b;
+      font-size: 14px;
+      margin-bottom: 25px;
+    }
+
+    .banner {
+      background: linear-gradient(135deg, #07111f, #2563eb);
+      color: #facc15;
+      min-height: 250px;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 75px;
+      font-weight: bold;
+      margin-bottom: 35px;
+    }
+
+    .article-body {
+      font-size: 17px;
+      color: #334155;
+    }
+
+    .article-body h2 {
+      color: #07111f;
+      font-size: 27px;
+      margin: 40px 0 15px;
+    }
+
+    .article-body h3 {
+      color: #0f172a;
+      font-size: 21px;
+      margin: 25px 0 10px;
+    }
+
+    .article-body p {
+      margin-bottom: 20px;
+    }
+
+    .article-body ul,
+    .article-body ol {
+      margin: 0 0 25px 25px;
+    }
+
+    .article-body li {
+      margin-bottom: 10px;
+    }
+
+    pre {
+      background: #07111f;
+      color: #7dd3fc;
+      padding: 22px;
+      border-radius: 10px;
+      overflow-x: auto;
+      margin: 20px 0;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    code {
+      font-family: monospace;
+    }
+
+    .inline-code {
+      background: #e2e8f0;
+      color: #1d4ed8;
+      padding: 3px 6px;
+      border-radius: 4px;
+    }
+
+    .info-box {
+      background: #eff6ff;
+      border-left: 5px solid #2563eb;
+      padding: 20px;
+      margin: 25px 0;
+      border-radius: 8px;
+    }
+
+    .info-box strong {
+      color: #1d4ed8;
+    }
+
+    .cta {
+      background: #07111f;
+      color: white;
+      padding: 35px;
+      border-radius: 18px;
+      margin: 45px 0;
+    }
+
+    .cta h2 {
+      color: white;
+      margin-bottom: 15px;
+    }
+
+    .cta p {
+      color: #cbd5e1;
+    }
+
+    .cta a {
+      display: inline-block;
+      background: #2563eb;
+      color: white;
+      padding: 12px 22px;
+      border-radius: 7px;
+      margin-top: 12px;
+      font-weight: bold;
+    }
+
+    footer {
+      background: #07111f;
+      color: #cbd5e1;
+      padding: 35px 5%;
+      text-align: center;
+    }
+
+    footer h2 {
+      color: white;
+      margin-bottom: 8px;
+    }
+
+    @media (max-width: 700px) {
+      .navbar {
+        flex-wrap: wrap;
+      }
+
+      .menu-btn {
+        display: block;
+      }
+
+      nav {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        gap: 15px;
+        padding: 15px 0;
+      }
+
+      nav.active {
+        display: flex;
+      }
+
+      .article-page {
+        margin: 30px auto;
+      }
+
+      .banner {
+        min-height: 190px;
+        font-size: 60px;
+      }
+
+      .article-body {
+        font-size: 16px;
+      }
+
+      .cta {
+        padding: 25px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="navbar">
+
+      <a href="../index.html" class="logo">
+        CodeWith<span>Kwas</span>
+      </a>
+
+      <button class="menu-btn" id="menuBtn"
+        aria-label="Toggle navigation">☰</button>
+
+      <nav id="mainNav">
+        <a href="../index.html">Home</a>
+        <a href="../index.html#articles">Articles</a>
+        <a href="../index.html#categories">Categories</a>
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#contact">Contact</a>
+      </nav>
+
+    </div>
+  </header>
+
+  <main class="article-page">
+
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a>
+      / Web Development / JavaScript Guide
+    </div>
+
+    <span class="category">Programming</span>
+
+    <h1>JavaScript for Beginners: Learn the Basics of Web Development</h1>
+
+    <div class="article-meta">
+      By CodeWithKwas · Beginner Tutorial
+    </div>
+
+    <div class="banner">
+      JS
+    </div>
+
+    <article class="article-body">
+
+      <p>
+        Have you ever clicked a button on a website and
+        watched something happen immediately? Perhaps a menu
+        opened, a message appeared or some information changed.
+      </p>
+
+      <p>
+        JavaScript is one of the main technologies that makes
+        these interactive experiences possible.
+      </p>
+
+      <h2>1. What Is JavaScript?</h2>
+
+      <p>
+        JavaScript is a programming language used to add
+        behaviour and interactivity to websites.
+      </p>
+
+      <p>
+        Developers use it to create interactive menus,
+        form validation, calculators, games, dynamic content
+        and many other features.
+      </p>
+
+      <div class="info-box">
+        <strong>Remember:</strong> HTML structures a webpage,
+        CSS styles it, and JavaScript makes it interactive.
+      </div>
+
+      <h2>2. How to Add JavaScript to HTML</h2>
+
+      <p>
+        You can add JavaScript directly inside an HTML file
+        using the script element.
+      </p>
+
+      <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;title&gt;My JavaScript Page&lt;/title&gt;
+&lt;/head&gt;
+
+&lt;body&gt;
+
+  &lt;h1&gt;Hello World&lt;/h1&gt;
+
+  &lt;script&gt;
+    alert("Welcome to JavaScript!");
+  &lt;/script&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+      <p>
+        You can also place JavaScript in a separate file
+        and connect it using a script element.
+      </p>
+
+      <pre><code>&lt;script src="script.js"&gt;&lt;/script&gt;</code></pre>
+
+      <h2>3. Understanding JavaScript Variables</h2>
+
+      <p>
+        Variables store information that your program
+        can use and update.
+      </p>
+
+      <p>JavaScript commonly uses three variable declarations:</p>
+
+      <ul>
+        <li><strong>let:</strong> Declares a variable whose value can change.</li>
+        <li><strong>const:</strong> Declares a variable that cannot be reassigned.</li>
+        <li><strong>var:</strong> An older variable declaration.</li>
+      </ul>
+
+      <pre><code>let username = "Kwas";
+let age = 20;
+
+const website = "CodeWithKwas";
+
+console.log(username);
+console.log(age);
+console.log(website);</code></pre>
+
+      <p>
+        Use <span class="inline-code">let</span> when a variable
+        needs reassignment and <span class="inline-code">const</span>
+        when it does not.
+      </p>
+
+      <h2>4. Understanding Data Types</h2>
+
+      <p>
+        Data types describe the kinds of values JavaScript
+        can work with.
+      </p>
+
+      <pre><code>let name = "Kwas";       // String
+let age = 20;            // Number
+let isLearning = true;   // Boolean
+let result = null;       // Null
+let score;               // Undefined</code></pre>
+
+      <ul>
+        <li><strong>String:</strong> Text values.</li>
+        <li><strong>Number:</strong> Numeric values.</li>
+        <li><strong>Boolean:</strong> True or false.</li>
+        <li><strong>Null:</strong> An intentional empty value.</li>
+        <li><strong>Undefined:</strong> A variable without an assigned value.</li>
+      </ul>
+
+      <h2>5. JavaScript Operators</h2>
+
+      <p>
+        Operators allow you to perform calculations,
+        compare values and combine conditions.
+      </p>
+
+      <pre><code>let a = 10;
+let b = 5;
+
+console.log(a + b); // 15
+console.log(a - b); // 5
+console.log(a * b); // 50
+console.log(a / b); // 2
+console.log(a % b); // 0</code></pre>
+
+      <p>
+        JavaScript also supports comparison operators
+        such as <span class="inline-code">===</span>,
+        <span class="inline-code">!==</span>,
+        <span class="inline-code">&gt;</span> and
+        <span class="inline-code">&lt;</span>.
+      </p>
+
+      <h2>6. Understanding Conditional Statements</h2>
+
+      <p>
+        Conditional statements allow a program to make
+        decisions based on whether a condition is true or false.
+      </p>
+
+      <pre><code>let score = 75;
+
+if (score >= 50) {
+  console.log("You passed!");
+} else {
+  console.log("Try again!");
+}</code></pre>
+
+      <p>
+        The program checks the condition and executes
+        the matching block of code.
+      </p>
+
+      <h2>7. Understanding JavaScript Functions</h2>
+
+      <p>
+        A function is a reusable block of code designed
+        to perform a particular task.
+      </p>
+
+      <pre><code>function greetUser() {
+  console.log("Welcome to CodeWithKwas!");
+}
+
+greetUser();</code></pre>
+
+      <p>
+        Functions can also accept information called parameters
+        and return results.
+      </p>
+
+      <pre><code>function addNumbers(a, b) {
+  return a + b;
+}
+
+let answer = addNumbers(10, 5);
+
+console.log(answer);</code></pre>
+
+      <h2>8. Understanding JavaScript Arrays</h2>
+
+      <p>
+        Arrays allow you to store multiple values in one
+        variable.
+      </p>
+
+      <pre><code>let languages = [
+  "HTML",
+  "CSS",
+  "JavaScript"
+];
+
+console.log(languages[0]);
+console.log(languages[1]);
+
+languages.push("Python");</code></pre>
+
+      <p>
+        Array positions start at zero. The
+        <span class="inline-code">push()</span> method adds
+        an item to the end of an array.
+      </p>
+
+      <h2>9. Understanding JavaScript Objects</h2>
+
+      <p>
+        Objects store related information using key-value pairs.
+      </p>
+
+      <pre><code>const developer = {
+  name: "Kwas",
+  skill: "Web Development",
+  learning: true
+};
+
+console.log(developer.name);
+console.log(developer.skill);</code></pre>
+
+      <h2>10. Understanding DOM Manipulation</h2>
+
+      <p>
+        DOM stands for Document Object Model. It represents
+        the structure of an HTML document in a form that
+        JavaScript can access and modify.
+      </p>
+
+      <p>For example, JavaScript can change a heading:</p>
+
+      <pre><code>&lt;h1 id="heading"&gt;
+  Original Heading
+&lt;/h1&gt;
+
+&lt;script&gt;
+  const heading =
+    document.getElementById("heading");
+
+  heading.textContent = "Hello JavaScript!";
+&lt;/script&gt;</code></pre>
+
+      <h2>11. Understanding JavaScript Events</h2>
+
+      <p>
+        Events allow JavaScript to respond to actions
+        such as clicks, typing and form submissions.
+      </p>
+
+      <pre><code>&lt;button id="myButton"&gt;
+  Click Me
+&lt;/button&gt;
+
+&lt;p id="message"&gt;&lt;/p&gt;
+
+&lt;script&gt;
+  const button =
+    document.getElementById("myButton");
+
+  const message =
+    document.getElementById("message");
+
+  button.addEventListener("click", function() {
+    message.textContent =
+      "You clicked the button!";
+  });
+&lt;/script&gt;</code></pre>
+
+      <p>
+        The click event runs the function when a visitor
+        presses the button.
+      </p>
+
+      <h2>12. Your First JavaScript Practice Project</h2>
+
+      <p>
+        Now let's combine HTML, CSS and JavaScript to create
+        a simple interactive counter.
+      </p>
+
+      <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;JavaScript Counter&lt;/title&gt;
+
+  &lt;style&gt;
+    body {
+      font-family: Arial;
+      text-align: center;
+      padding: 40px;
+    }
+
+    button {
+      padding: 12px 20px;
+      background: blue;
+      color: white;
+      border: none;
+      border-radius: 6px;
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+
+&lt;body&gt;
+
+  &lt;h1&gt;My Counter&lt;/h1&gt;
+
+  &lt;h2 id="count"&gt;0&lt;/h2&gt;
+
+  &lt;button id="increase"&gt;
+    Increase Count
+  &lt;/button&gt;
+
+  &lt;script&gt;
+    let count = 0;
+
+    const display =
+      document.getElementById("count");
+
+    const button =
+      document.getElementById("increase");
+
+    button.addEventListener("click", function() {
+      count++;
+      display.textContent = count;
+    });
+  &lt;/script&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+      <p>
+        Save this example as a separate HTML file and open
+        it in your browser. Each time you click the button,
+        the counter increases by one.
+      </p>
+
+      <h2>Conclusion</h2>
+
+      <p>
+        JavaScript is an important programming language
+        for modern web development. It allows developers
+        to create interactive websites and useful web applications.
+      </p>
+
+      <p>
+        Start by understanding variables, functions,
+        conditions and events. Then practise DOM manipulation
+        by building small interactive projects.
+      </p>
+
+    </article>
+
+    <section class="cta">
+      <h2>Keep Learning with CodeWithKwas</h2>
+
+      <p>
+        Explore practical programming tutorials,
+        web development guides and technology lessons.
+      </p>
+
+      <a href="../index.html#articles">
+        Explore More Articles
+      </a>
+    </section>
+
+  </main>
+
+  <footer>
+    <h2>CodeWithKwas</h2>
+    <p>Learn. Build. Innovate.</p>
+    <p>&copy; 2026 CodeWithKwas. All rights reserved.</p>
+  </footer>
+
+  <script>
+    const menuBtn = document.getElementById("menuBtn");
+    const mainNav = document.getElementById("mainNav");
+
+    menuBtn.addEventListener("click", function () {
+      mainNav.classList.toggle("active");
+    });
+  </script>
+
+</body>
+</html>

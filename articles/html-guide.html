@@ -1,0 +1,598 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="description" content="Learn what HTML is, how HTML tags work, and how to create your first webpage with this beginner-friendly guide from CodeWithKwas.">
+
+  <meta name="author" content="CodeWithKwas">
+
+  <title>What Is HTML? Complete Beginner's Guide | CodeWithKwas</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f8fafc;
+      color: #172033;
+      line-height: 1.7;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    /* HEADER */
+
+    header {
+      background: #07111f;
+      color: white;
+      padding: 18px 5%;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 3px 15px rgba(0,0,0,.15);
+    }
+
+    .navbar {
+      max-width: 1150px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .logo {
+      color: white;
+      font-size: 23px;
+      font-weight: bold;
+    }
+
+    .logo span {
+      color: #38bdf8;
+    }
+
+    nav {
+      display: flex;
+      gap: 24px;
+    }
+
+    nav a {
+      color: #dbeafe;
+      font-size: 15px;
+      transition: .3s;
+    }
+
+    nav a:hover {
+      color: #38bdf8;
+    }
+
+    .menu-btn {
+      display: none;
+      background: #2563eb;
+      color: white;
+      border: none;
+      padding: 9px 13px;
+      border-radius: 6px;
+      font-size: 20px;
+      cursor: pointer;
+    }
+
+    /* ARTICLE */
+
+    .article-page {
+      max-width: 850px;
+      margin: 45px auto;
+      padding: 0 20px;
+    }
+
+    .breadcrumb {
+      color: #64748b;
+      font-size: 14px;
+      margin-bottom: 30px;
+    }
+
+    .breadcrumb a {
+      color: #2563eb;
+    }
+
+    .category {
+      color: #2563eb;
+      font-size: 13px;
+      font-weight: bold;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    .article-header h1 {
+      font-size: clamp(32px, 6vw, 48px);
+      line-height: 1.2;
+      margin: 15px 0;
+      color: #07111f;
+    }
+
+    .article-meta {
+      color: #64748b;
+      font-size: 14px;
+      margin-bottom: 25px;
+    }
+
+    .article-banner {
+      background: linear-gradient(135deg, #07111f, #2563eb);
+      color: white;
+      min-height: 260px;
+      border-radius: 18px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 35px;
+      font-size: 75px;
+      font-weight: bold;
+      box-shadow: 0 10px 30px rgba(37,99,235,.15);
+    }
+
+    .article-body {
+      font-size: 17px;
+      color: #334155;
+    }
+
+    .article-body h2 {
+      color: #07111f;
+      font-size: 27px;
+      margin: 40px 0 15px;
+    }
+
+    .article-body h3 {
+      color: #0f172a;
+      font-size: 21px;
+      margin: 25px 0 10px;
+    }
+
+    .article-body p {
+      margin-bottom: 20px;
+    }
+
+    .article-body ul,
+    .article-body ol {
+      margin: 0 0 25px 25px;
+    }
+
+    .article-body li {
+      margin-bottom: 10px;
+    }
+
+    .article-body strong {
+      color: #07111f;
+    }
+
+    pre {
+      background: #07111f;
+      color: #7dd3fc;
+      padding: 22px;
+      border-radius: 10px;
+      overflow-x: auto;
+      margin: 20px 0;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    code {
+      font-family: monospace;
+    }
+
+    .inline-code {
+      background: #e2e8f0;
+      color: #1d4ed8;
+      padding: 3px 6px;
+      border-radius: 4px;
+      font-size: .9em;
+    }
+
+    .info-box {
+      background: #eff6ff;
+      border-left: 5px solid #2563eb;
+      padding: 20px;
+      margin: 25px 0;
+      border-radius: 8px;
+    }
+
+    .info-box strong {
+      color: #1d4ed8;
+    }
+
+    .cta {
+      background: #07111f;
+      color: white;
+      padding: 35px;
+      border-radius: 18px;
+      margin: 45px 0;
+    }
+
+    .cta h2 {
+      color: white;
+      margin: 0 0 15px;
+    }
+
+    .cta p {
+      color: #cbd5e1;
+    }
+
+    .cta a {
+      display: inline-block;
+      background: #2563eb;
+      color: white;
+      padding: 12px 22px;
+      border-radius: 7px;
+      margin-top: 12px;
+      font-weight: bold;
+    }
+
+    .cta a:hover {
+      background: #1d4ed8;
+    }
+
+    /* FOOTER */
+
+    footer {
+      background: #07111f;
+      color: #cbd5e1;
+      padding: 35px 5%;
+      text-align: center;
+    }
+
+    footer h2 {
+      color: white;
+      margin-bottom: 8px;
+    }
+
+    footer p {
+      margin: 5px 0;
+      font-size: 14px;
+    }
+
+    /* MOBILE */
+
+    @media (max-width: 700px) {
+      .navbar {
+        flex-wrap: wrap;
+      }
+
+      .menu-btn {
+        display: block;
+      }
+
+      nav {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        gap: 15px;
+        padding: 15px 0 5px;
+      }
+
+      nav.active {
+        display: flex;
+      }
+
+      .article-page {
+        margin: 30px auto;
+      }
+
+      .article-banner {
+        min-height: 200px;
+        font-size: 60px;
+      }
+
+      .article-body {
+        font-size: 16px;
+      }
+
+      .cta {
+        padding: 25px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+
+  <header>
+    <div class="navbar">
+
+      <a href="../index.html" class="logo">
+        CodeWith<span>Kwas</span>
+      </a>
+
+      <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation">
+        ☰
+      </button>
+
+      <nav id="mainNav">
+        <a href="index.html">Home</a>
+        <a href="../index.html#articles">Articles</a>
+        <a href="../index.html#categories">Categories</a>
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#contact">Contact</a>
+      </nav>
+
+    </div>
+  </header>
+
+  <!-- ARTICLE CONTENT -->
+
+  <main class="article-page">
+
+    <div class="breadcrumb">
+      <a href="index.html">Home</a>
+      / Web Development / HTML Guide
+    </div>
+
+    <div class="article-header">
+
+      <span class="category">Web Development</span>
+
+      <h1>What Is HTML? A Complete Beginner's Guide</h1>
+
+      <div class="article-meta">
+        By CodeWithKwas · Beginner Tutorial
+      </div>
+
+    </div>
+
+    <div class="article-banner">
+      &lt;/&gt;
+    </div>
+
+    <article class="article-body">
+
+      <p>
+        Have you ever wondered how websites are created?
+        How does a browser know where to display a heading,
+        paragraph, image or button?
+      </p>
+
+      <p>
+        One of the technologies responsible for this is HTML.
+        It is the foundation of web development and an excellent
+        starting point for anyone interested in creating websites.
+      </p>
+
+      <h2>1. What Is HTML?</h2>
+
+      <p>
+        HTML stands for <strong>HyperText Markup Language</strong>.
+        It is the standard markup language used to structure
+        content on webpages.
+      </p>
+
+      <p>
+        HTML tells a browser what different parts of a webpage
+        represent. For example, it identifies headings,
+        paragraphs, images, links and lists.
+      </p>
+
+      <div class="info-box">
+        <strong>Important:</strong>
+        HTML provides the structure of a webpage.
+        CSS controls its appearance, while JavaScript adds
+        interactive behaviour.
+      </div>
+
+      <h2>2. Understanding HTML Tags</h2>
+
+      <p>
+        HTML uses tags to identify different elements.
+        Most HTML elements have an opening tag and a closing tag.
+      </p>
+
+      <p>For example:</p>
+
+      <pre><code>&lt;h1&gt;Welcome to my website&lt;/h1&gt;
+
+&lt;p&gt;This is my first paragraph.&lt;/p&gt;</code></pre>
+
+      <p>
+        In this example, <span class="inline-code">&lt;h1&gt;</span>
+        creates a main heading, while
+        <span class="inline-code">&lt;p&gt;</span> creates a paragraph.
+      </p>
+
+      <h2>3. Basic HTML Document Structure</h2>
+
+      <p>
+        Every standard HTML document follows a basic structure.
+        Here is an example:
+      </p>
+
+      <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport"
+  content="width=device-width, initial-scale=1.0"&gt;
+
+  &lt;title&gt;My First Website&lt;/title&gt;
+&lt;/head&gt;
+
+&lt;body&gt;
+
+  &lt;h1&gt;Hello World!&lt;/h1&gt;
+
+  &lt;p&gt;Welcome to my website.&lt;/p&gt;
+
+&lt;/body&gt;
+
+&lt;/html&gt;</code></pre>
+
+      <h3>What do these elements mean?</h3>
+
+      <ul>
+        <li><strong>DOCTYPE:</strong> Declares the document as HTML5.</li>
+        <li><strong>html:</strong> Contains the entire HTML document.</li>
+        <li><strong>head:</strong> Contains page information and metadata.</li>
+        <li><strong>title:</strong> Sets the browser tab title.</li>
+        <li><strong>body:</strong> Contains the visible webpage content.</li>
+      </ul>
+
+      <h2>4. Common HTML Elements</h2>
+
+      <p>Here are some HTML elements you will use regularly:</p>
+
+      <ul>
+        <li><span class="inline-code">&lt;h1&gt;</span> to <span class="inline-code">&lt;h6&gt;</span> — Headings.</li>
+        <li><span class="inline-code">&lt;p&gt;</span> — Paragraphs.</li>
+        <li><span class="inline-code">&lt;a&gt;</span> — Links.</li>
+        <li><span class="inline-code">&lt;img&gt;</span> — Images.</li>
+        <li><span class="inline-code">&lt;ul&gt;</span> — Unordered lists.</li>
+        <li><span class="inline-code">&lt;ol&gt;</span> — Ordered lists.</li>
+        <li><span class="inline-code">&lt;button&gt;</span> — Buttons.</li>
+        <li><span class="inline-code">&lt;div&gt;</span> — A general content container.</li>
+      </ul>
+
+      <h2>5. Understanding HTML Attributes</h2>
+
+      <p>
+        Attributes provide additional information about HTML elements.
+        They are usually written inside an opening tag.
+      </p>
+
+      <p>For example:</p>
+
+      <pre><code>&lt;a href="https://example.com"&gt;
+  Visit Website
+&lt;/a&gt;
+
+&lt;img src="photo.jpg"
+alt="A sample photograph"&gt;</code></pre>
+
+      <p>
+        The <strong>href</strong> attribute specifies a link destination.
+        The <strong>src</strong> attribute specifies an image location,
+        while <strong>alt</strong> provides alternative text for an image.
+      </p>
+
+      <h2>6. HTML, CSS and JavaScript</h2>
+
+      <p>
+        Modern websites commonly use three technologies together:
+      </p>
+
+      <ul>
+        <li><strong>HTML:</strong> Creates the structure.</li>
+        <li><strong>CSS:</strong> Controls colours, layouts and styling.</li>
+        <li><strong>JavaScript:</strong> Adds interactions and functionality.</li>
+      </ul>
+
+      <div class="info-box">
+        Think of a website as a building: HTML provides the structure,
+        CSS handles the appearance, and JavaScript adds interactive features.
+      </div>
+
+      <h2>7. How to Create Your First HTML Page</h2>
+
+      <ol>
+        <li>Open your code editor.</li>
+        <li>Create a new file named <strong>index.html</strong>.</li>
+        <li>Write the basic HTML document structure.</li>
+        <li>Add a heading and paragraph.</li>
+        <li>Save the file.</li>
+        <li>Open the file in a browser to view your webpage.</li>
+      </ol>
+
+      <h3>Try this practical example</h3>
+
+      <p>
+        Create a webpage using the following code.
+        Change the heading and paragraph to your own content.
+      </p>
+
+      <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;My First Webpage&lt;/title&gt;
+&lt;/head&gt;
+
+&lt;body&gt;
+  &lt;h1&gt;Welcome to My Website&lt;/h1&gt;
+
+  &lt;p&gt;
+    I am learning HTML with CodeWithKwas.
+  &lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+      <h2>Conclusion</h2>
+
+      <p>
+        HTML is one of the most important technologies in web development.
+        Understanding its elements, tags and document structure gives you
+        a strong foundation for learning CSS and JavaScript.
+      </p>
+
+      <p>
+        Continue practising and create small webpages as you develop
+        your skills. The more you experiment with HTML, the more
+        comfortable you will become.
+      </p>
+
+    </article>
+
+    <!-- CALL TO ACTION -->
+
+    <section class="cta">
+
+      <h2>Keep Learning with CodeWithKwas</h2>
+
+      <p>
+        Explore practical programming tutorials,
+        web development guides and technology lessons.
+      </p>
+
+      <a href="../index.html#articles">
+        Explore More Articles
+      </a>
+
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+
+  <footer>
+
+    <h2>CodeWithKwas</h2>
+
+    <p>Learn. Build. Innovate.</p>
+
+    <p>
+      &copy; 2026 CodeWithKwas. All rights reserved.
+    </p>
+
+  </footer>
+
+  <script>
+    const menuBtn = document.getElementById("menuBtn");
+    const mainNav = document.getElementById("mainNav");
+
+    menuBtn.addEventListener("click", function () {
+      mainNav.classList.toggle("active");
+    });
+  </script>
+
+</body>
+</html>
